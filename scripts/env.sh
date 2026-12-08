@@ -14,3 +14,5 @@ lib_path=$local/lib
 export PATH=$local/bin:$PATH
 export OPENSSL_CONF=$local/openssl.cnf
 export LD_LIBRARY_PATH=$lib_path${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+export CPPFLAGS=-I$local/include $CPPFLAGS
+export LDFLAGS=-L$lib_path $LDFLAGS
