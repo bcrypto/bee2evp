@@ -190,19 +190,19 @@ const char LN_belt_ecb256[] = "belt-ecb256";
 	(EVP_CIPH_ECB_MODE | EVP_CIPH_CTRL_INIT | EVP_CIPH_RAND_KEY |              \
 		EVP_CIPH_CUSTOM_COPY)
 
-static EVP_CIPHER* EVP_belt_ecb128;
+static EVP_CIPHER* EVP_belt_ecb128 = NULL;
 const EVP_CIPHER* evpBeltECB128()
 {
 	return EVP_belt_ecb128;
 }
 
-static EVP_CIPHER* EVP_belt_ecb192;
+static EVP_CIPHER* EVP_belt_ecb192 = NULL;
 const EVP_CIPHER* evpBeltECB192()
 {
 	return EVP_belt_ecb192;
 }
 
-static EVP_CIPHER* EVP_belt_ecb256;
+static EVP_CIPHER* EVP_belt_ecb256 = NULL;
 const EVP_CIPHER* evpBeltECB256()
 {
 	return EVP_belt_ecb256;
@@ -299,19 +299,19 @@ const char LN_belt_cbc256[] = "belt-cbc256";
 	(EVP_CIPH_CBC_MODE | EVP_CIPH_CTRL_INIT | EVP_CIPH_ALWAYS_CALL_INIT |      \
 		EVP_CIPH_RAND_KEY | EVP_CIPH_CUSTOM_COPY | EVP_CIPH_FLAG_DEFAULT_ASN1)
 
-static EVP_CIPHER* EVP_belt_cbc128;
+static EVP_CIPHER* EVP_belt_cbc128 = NULL;
 const EVP_CIPHER* evpBeltCBC128()
 {
 	return EVP_belt_cbc128;
 }
 
-static EVP_CIPHER* EVP_belt_cbc192;
+static EVP_CIPHER* EVP_belt_cbc192 = NULL;
 const EVP_CIPHER* evpBeltCBC192()
 {
 	return EVP_belt_cbc192;
 }
 
-static EVP_CIPHER* EVP_belt_cbc256;
+static EVP_CIPHER* EVP_belt_cbc256 = NULL;
 const EVP_CIPHER* evpBeltCBC256()
 {
 	return EVP_belt_cbc256;
@@ -399,19 +399,19 @@ const char LN_belt_cfb256[] = "belt-cfb256";
 	(EVP_CIPH_CFB_MODE | EVP_CIPH_CTRL_INIT | EVP_CIPH_ALWAYS_CALL_INIT |      \
 		EVP_CIPH_RAND_KEY | EVP_CIPH_CUSTOM_COPY | EVP_CIPH_FLAG_DEFAULT_ASN1)
 
-static EVP_CIPHER* EVP_belt_cfb128;
+static EVP_CIPHER* EVP_belt_cfb128 = NULL;
 const EVP_CIPHER* evpBeltCFB128()
 {
 	return EVP_belt_cfb128;
 }
 
-static EVP_CIPHER* EVP_belt_cfb192;
+static EVP_CIPHER* EVP_belt_cfb192 = NULL;
 const EVP_CIPHER* evpBeltCFB192()
 {
 	return EVP_belt_cfb192;
 }
 
-static EVP_CIPHER* EVP_belt_cfb256;
+static EVP_CIPHER* EVP_belt_cfb256 = NULL;
 const EVP_CIPHER* evpBeltCFB256()
 {
 	return EVP_belt_cfb256;
@@ -504,19 +504,19 @@ const char LN_belt_ctr256[] = "belt-ctr256";
 		EVP_CIPH_RAND_KEY | EVP_CIPH_CUSTOM_COPY | EVP_CIPH_CUSTOM_IV |        \
 		EVP_CIPH_FLAG_DEFAULT_ASN1)
 
-static EVP_CIPHER* EVP_belt_ctr128;
+static EVP_CIPHER* EVP_belt_ctr128 = NULL;
 const EVP_CIPHER* evpBeltCTR128()
 {
 	return EVP_belt_ctr128;
 }
 
-static EVP_CIPHER* EVP_belt_ctr192;
+static EVP_CIPHER* EVP_belt_ctr192 = NULL;
 const EVP_CIPHER* evpBeltCTR192()
 {
 	return EVP_belt_ctr192;
 }
 
-static EVP_CIPHER* EVP_belt_ctr256;
+static EVP_CIPHER* EVP_belt_ctr256 = NULL;
 const EVP_CIPHER* evpBeltCTR256()
 {
 	return EVP_belt_ctr256;
@@ -620,19 +620,19 @@ const char LN_belt_dwp256[] = "belt-dwp256";
 		EVP_CIPH_FLAG_CUSTOM_CIPHER | EVP_CIPH_CUSTOM_COPY |                   \
 		EVP_CIPH_CUSTOM_IV | EVP_CIPH_FLAG_DEFAULT_ASN1)
 
-static EVP_CIPHER* EVP_belt_dwp128;
+static EVP_CIPHER* EVP_belt_dwp128 = NULL;
 const EVP_CIPHER* evpBeltDWP128()
 {
 	return EVP_belt_dwp128;
 }
 
-static EVP_CIPHER* EVP_belt_dwp192;
+static EVP_CIPHER* EVP_belt_dwp192 = NULL;
 const EVP_CIPHER* evpBeltDWP192()
 {
 	return EVP_belt_dwp192;
 }
 
-static EVP_CIPHER* EVP_belt_dwp256;
+static EVP_CIPHER* EVP_belt_dwp256 = NULL;
 const EVP_CIPHER* evpBeltDWP256()
 {
 	return EVP_belt_dwp256;
@@ -797,19 +797,19 @@ const char LN_belt_che256[] = "belt-che256";
 		EVP_CIPH_FLAG_CUSTOM_CIPHER | EVP_CIPH_CUSTOM_COPY |                   \
 		EVP_CIPH_CUSTOM_IV | EVP_CIPH_FLAG_DEFAULT_ASN1)
 
-static EVP_CIPHER* EVP_belt_che128;
+static EVP_CIPHER* EVP_belt_che128 = NULL;
 const EVP_CIPHER* evpBeltCHE128()
 {
 	return EVP_belt_che128;
 }
 
-static EVP_CIPHER* EVP_belt_che192;
+static EVP_CIPHER* EVP_belt_che192 = NULL;
 const EVP_CIPHER* evpBeltCHE192()
 {
 	return EVP_belt_che192;
 }
 
-static EVP_CIPHER* EVP_belt_che256;
+static EVP_CIPHER* EVP_belt_che256 = NULL;
 const EVP_CIPHER* evpBeltCHE256()
 {
 	return EVP_belt_che256;
@@ -966,19 +966,19 @@ const char LN_belt_kwp256[] = "belt-kwp256";
 		EVP_CIPH_FLAG_CUSTOM_CIPHER | EVP_CIPH_CUSTOM_COPY |                   \
 		EVP_CIPH_CUSTOM_IV | EVP_CIPH_FLAG_DEFAULT_ASN1)
 
-static EVP_CIPHER* EVP_belt_kwp128;
+static EVP_CIPHER* EVP_belt_kwp128 = NULL;
 const EVP_CIPHER* evpBeltKWP128()
 {
 	return EVP_belt_kwp128;
 }
 
-static EVP_CIPHER* EVP_belt_kwp192;
+static EVP_CIPHER* EVP_belt_kwp192 = NULL;
 const EVP_CIPHER* evpBeltKWP192()
 {
 	return EVP_belt_kwp192;
 }
 
-static EVP_CIPHER* EVP_belt_kwp256;
+static EVP_CIPHER* EVP_belt_kwp256 = NULL;
 const EVP_CIPHER* evpBeltKWP256()
 {
 	return EVP_belt_kwp256;

@@ -747,10 +747,10 @@ static int evpBign_pkey_init512(EVP_PKEY_CTX* ctx)
 *******************************************************************************
 */
 
-static EVP_PKEY_METHOD* EVP_bign_pmeth;
-static EVP_PKEY_METHOD* EVP_bign_pmeth256;
-static EVP_PKEY_METHOD* EVP_bign_pmeth384;
-static EVP_PKEY_METHOD* EVP_bign_pmeth512;
+static EVP_PKEY_METHOD* EVP_bign_pmeth = NULL;
+static EVP_PKEY_METHOD* EVP_bign_pmeth256 = NULL;
+static EVP_PKEY_METHOD* EVP_bign_pmeth384 = NULL;
+static EVP_PKEY_METHOD* EVP_bign_pmeth512 = NULL;
 
 const EVP_PKEY_METHOD* evpBign_pmeth()
 {

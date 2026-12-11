@@ -33,7 +33,7 @@ const char LN_bash_prg_ae2561[] = "bash-prg-ae2561";
 		EVP_CIPH_CUSTOM_IV | EVP_CIPH_FLAG_DEFAULT_ASN1 |                      \
 		EVP_CIPH_VARIABLE_LENGTH)
 
-static EVP_CIPHER* EVP_bash_prg_ae2561;
+static EVP_CIPHER* EVP_bash_prg_ae2561 = NULL;
 const EVP_CIPHER* evpBashPrgAe2561()
 {
 	return EVP_bash_prg_ae2561;
@@ -57,14 +57,15 @@ typedef struct bash_prg_ae_ctx
 static int evpBashPrgAe_init(EVP_CIPHER_CTX* ctx, const octet* key, 
 	const octet* iv, int enc)
 {
+	int cipher_nid = 0;
 	bash_prg_ae_ctx* state = (bash_prg_ae_ctx*)EVP_CIPHER_CTX_get_blob(ctx);
 	state->stage = 0;
 	state->block_len = 0;
 
 #if OPENSSL_VERSION_NUMBER >= 0x30000000L
-	int cipher_nid = EVP_CIPHER_CTX_get_nid(ctx);
+	cipher_nid = EVP_CIPHER_CTX_get_nid(ctx);
 #else
-	int cipher_nid = EVP_CIPHER_CTX_nid(ctx);
+	cipher_nid = EVP_CIPHER_CTX_nid(ctx);
 #endif
 	if (cipher_nid == NID_bash_prg_ae2561)
 	{
@@ -197,11 +198,13 @@ static int evpBashPrgAe_ctrl(EVP_CIPHER_CTX* ctx, int type, int p1, void* p2)
 	switch (type)
 	{
 	case EVP_CTRL_INIT:
+	{
 		blob_t blob = blobCreate(sizeof(bash_prg_ae_ctx) + bashPrg_keep());
 		if (blob && EVP_CIPHER_CTX_set_blob(ctx, blob))
 			break;
 		blobClose(blob);
 		return 0;
+	}
 	case EVP_CTRL_RAND_KEY:
 		if (!rngIsValid())
 			return 0;

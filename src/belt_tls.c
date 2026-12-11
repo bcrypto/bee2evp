@@ -103,7 +103,7 @@ const char LN_belt_dwpt[] = "belt-dwp-tls";
 		EVP_CIPH_ALWAYS_CALL_INIT | EVP_CIPH_FLAG_CUSTOM_CIPHER |              \
 		EVP_CIPH_CUSTOM_COPY | EVP_CIPH_CUSTOM_IV)
 
-static EVP_CIPHER* EVP_belt_dwpt;
+static EVP_CIPHER* EVP_belt_dwpt = NULL;
 const EVP_CIPHER* evpBeltDWPT()
 {
 	return EVP_belt_dwpt;
@@ -281,7 +281,7 @@ const char LN_belt_chet[] = "belt-che-tls";
 		EVP_CIPH_ALWAYS_CALL_INIT | EVP_CIPH_FLAG_CUSTOM_CIPHER |              \
 		EVP_CIPH_CUSTOM_COPY | EVP_CIPH_CUSTOM_IV)
 
-static EVP_CIPHER* EVP_belt_chet;
+static EVP_CIPHER* EVP_belt_chet = NULL;
 const EVP_CIPHER* evpBeltCHET()
 {
 	return EVP_belt_chet;
@@ -446,7 +446,7 @@ const char LN_bash_prg_aet[] = "bash-prg-ae-tls";
 		EVP_CIPH_ALWAYS_CALL_INIT | EVP_CIPH_FLAG_CUSTOM_CIPHER |              \
 		EVP_CIPH_CUSTOM_COPY | EVP_CIPH_CUSTOM_IV | EVP_CIPH_VARIABLE_LENGTH)
 
-static EVP_CIPHER* EVP_bash_prg_aet;
+static EVP_CIPHER* EVP_bash_prg_aet = NULL;
 const EVP_CIPHER* evpBashPrgAET()
 {
 	return EVP_bash_prg_aet;
@@ -639,7 +639,7 @@ const char LN_belt_ctrt[] = "belt-ctr-tls";
 	(EVP_CIPH_FLAG_AEAD_CIPHER | EVP_CIPH_STREAM_CIPHER | EVP_CIPH_CTRL_INIT | \
 		EVP_CIPH_ALWAYS_CALL_INIT)
 
-static EVP_CIPHER* EVP_belt_ctrt;
+static EVP_CIPHER* EVP_belt_ctrt = NULL;
 const EVP_CIPHER* evpBeltCTRT()
 {
 	return EVP_belt_ctrt;

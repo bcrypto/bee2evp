@@ -43,19 +43,19 @@ const char SN_bash512[] = "bash512";
 const char LN_bash512[] = "bash512";
 #endif
 
-static EVP_MD* EVP_bash256;
+static EVP_MD* EVP_bash256 = NULL;
 const EVP_MD* evpBash256()
 {
 	return EVP_bash256;
 }
 
-static EVP_MD* EVP_bash384;
+static EVP_MD* EVP_bash384 = NULL;
 const EVP_MD* evpBash384()
 {
 	return EVP_bash384;
 }
 
-static EVP_MD* EVP_bash512;
+static EVP_MD* EVP_bash512 = NULL;
 const EVP_MD* evpBash512()
 {
 	return EVP_bash512;

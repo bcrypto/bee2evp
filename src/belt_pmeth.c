@@ -312,7 +312,7 @@ const char OID_belt_mac128[] = "1.2.112.0.2.0.34.101.31.51";
 const char SN_belt_mac128[] = "belt-mac128";
 const char LN_belt_mac128[] = "belt-mac128";
 
-static EVP_PKEY_METHOD* EVP_belt_mac128_pmeth;
+static EVP_PKEY_METHOD* EVP_belt_mac128_pmeth = NULL;
 
 const EVP_PKEY_METHOD* evpBeltMAC128_pmeth()
 {
@@ -323,7 +323,7 @@ const char OID_belt_mac192[] = "1.2.112.0.2.0.34.101.31.52";
 const char SN_belt_mac192[] = "belt-mac192";
 const char LN_belt_mac192[] = "belt-mac192";
 
-static EVP_PKEY_METHOD* EVP_belt_mac192_pmeth;
+static EVP_PKEY_METHOD* EVP_belt_mac192_pmeth = NULL;
 
 const EVP_PKEY_METHOD* evpBeltMAC192_pmeth()
 {
@@ -336,7 +336,7 @@ const char SN_belt_mac256[] = "belt-mac256";
 const char LN_belt_mac256[] = "belt-mac256";
 #endif
 
-static EVP_PKEY_METHOD* EVP_belt_mac256_pmeth;
+static EVP_PKEY_METHOD* EVP_belt_mac256_pmeth = NULL;
 
 const EVP_PKEY_METHOD* evpBeltMAC256_pmeth()
 {
@@ -465,7 +465,7 @@ const char OID_belt_hmac[] = "1.2.112.0.2.0.34.101.47.12";
 const char SN_belt_hmac[] = "belt-hmac";
 const char LN_belt_hmac[] = "belt-hmac";
 
-static EVP_PKEY_METHOD* EVP_belt_hmac_pmeth;
+static EVP_PKEY_METHOD* EVP_belt_hmac_pmeth = NULL;
 
 const EVP_PKEY_METHOD* evpBeltHMAC_pmeth()
 {

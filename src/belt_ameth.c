@@ -43,9 +43,9 @@ static void evpBeltMAC_key_free(EVP_PKEY* pkey)
 	blobClose(EVP_PKEY_get0(pkey));
 }
 
-static EVP_PKEY_ASN1_METHOD* EVP_belt_mac128_ameth;
-static EVP_PKEY_ASN1_METHOD* EVP_belt_mac192_ameth;
-static EVP_PKEY_ASN1_METHOD* EVP_belt_mac256_ameth;
+static EVP_PKEY_ASN1_METHOD* EVP_belt_mac128_ameth = NULL;
+static EVP_PKEY_ASN1_METHOD* EVP_belt_mac192_ameth = NULL;
+static EVP_PKEY_ASN1_METHOD* EVP_belt_mac256_ameth = NULL;
 
 const EVP_PKEY_ASN1_METHOD* evpBeltMAC128_ameth()
 {
@@ -99,7 +99,7 @@ static int evpBeltHMAC_key_ctrl(EVP_PKEY* pkey, int op, long arg1, void* arg2)
 	}
 }
 
-static EVP_PKEY_ASN1_METHOD* EVP_belt_hmac_ameth;
+static EVP_PKEY_ASN1_METHOD* EVP_belt_hmac_ameth = NULL;
 
 const EVP_PKEY_ASN1_METHOD* evpBeltHMAC_ameth()
 {
